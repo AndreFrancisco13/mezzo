@@ -1,0 +1,17 @@
+.waiting {
+  opacity: 0.7;
+  transform: translateY(10px);
+}
+
+.entered {
+  transition:
+    transform 360ms var(--ease),
+    opacity 360ms var(--ease);
+}
+
+@media print, (prefers-reduced-motion: reduce) {
+  .waiting {
+    opacity: 1;
+    transform: none;
+  }
+}

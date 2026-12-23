@@ -1,0 +1,91 @@
+.picker {
+  margin-top: 12px;
+}
+
+.links {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.links a {
+  padding-block: 10px;
+  color: inherit;
+}
+
+.figure {
+  margin-top: 10px;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 52px;
+  font-variant-numeric: tabular-nums;
+}
+
+.enlarge {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.caption {
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.description {
+  display: grid;
+  margin-top: 18px;
+}
+
+.description p {
+  grid-area: 1 / 1;
+  visibility: hidden;
+}
+
+.description .first,
+.description .current {
+  visibility: visible;
+}
+
+.description .current {
+  animation: fade 160ms linear;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 959px) {
+  .figure {
+    width: min(100%, 560px);
+  }
+}
+
+@media (min-width: 960px) {
+  .picker {
+    grid-area: picker;
+    margin-top: clamp(12px, 2.6vh, 24px);
+  }
+
+  .figure {
+    grid-area: feed;
+    margin-top: 0;
+  }
+
+  .description {
+    grid-area: description;
+    max-width: 52ch;
+    margin-top: 12px;
+  }
+}

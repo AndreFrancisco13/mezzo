@@ -1,0 +1,143 @@
+.picker {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.option {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0 0 8px;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  text-align: left;
+  touch-action: manipulation;
+}
+
+.option::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 4px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 150ms var(--ease);
+}
+
+.option[aria-pressed="true"]::after {
+  transform: scaleX(1);
+}
+
+.thumb {
+  flex: none;
+  display: block;
+  width: 42px;
+}
+
+.thumb img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.label {
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.number {
+  display: block;
+  font-weight: 400;
+}
+
+.check {
+  position: absolute;
+  top: 0;
+  left: 22px;
+  width: 20px;
+  height: 20px;
+  background: var(--yellow);
+  color: var(--ink);
+  opacity: 0;
+}
+
+.option[aria-pressed="true"] .check {
+  opacity: 1;
+}
+
+.picker:not(.compact) .option {
+  animation: rise 340ms var(--ease) both;
+}
+
+.picker .option:nth-child(2) {
+  animation-delay: 45ms;
+}
+
+.picker .option:nth-child(3) {
+  animation-delay: 90ms;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0.7;
+    transform: translateY(8px);
+  }
+}
+
+.compact .thumb {
+  width: 33px;
+}
+
+.compact .check {
+  left: 13px;
+}
+
+@media (min-width: 960px) {
+  .picker:not(.compact) {
+    grid-template-columns: repeat(3, clamp(72px, 13.4vh, 120px));
+    gap: 20px;
+  }
+
+  .picker:not(.compact) .option {
+    display: block;
+    padding-bottom: 10px;
+  }
+
+  .picker:not(.compact) .thumb {
+    width: 100%;
+    transition: transform 150ms var(--ease);
+  }
+
+  .picker:not(.compact) .label {
+    display: block;
+    margin-top: 8px;
+  }
+
+  .picker:not(.compact) .number {
+    display: inline;
+  }
+
+  .picker:not(.compact) .check {
+    top: 0;
+    right: 0;
+    left: auto;
+    width: 26px;
+    height: 26px;
+    transition: transform 150ms var(--ease);
+  }
+}
+
+@media (min-width: 960px) and (hover: hover) and (pointer: fine) {
+  .picker:not(.compact) .option:hover .thumb,
+  .picker:not(.compact) .option:hover .check {
+    transform: translateY(-2px);
+  }
+}
