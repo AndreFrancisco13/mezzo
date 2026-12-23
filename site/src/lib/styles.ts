@@ -8,7 +8,7 @@ export const feeds = [
     src: "/mezzo/03-pop.webp",
     description:
       "Gráfica e divertida. O azul intenso, os recortes e a ilustração dão ritmo às fotografias.",
-    alt: "Simulação do feed Pop: doze imagens em azul e amarelo, com recortes de copos, retratos e desenhos de gelados e chávenas com cara.",
+    alt: "Proposta de feed Pop: doze imagens em azul e amarelo, com recortes de copos, retratos e desenhos de gelados e chávenas com cara.",
   },
   {
     number: "02",
@@ -16,7 +16,7 @@ export const feeds = [
     src: "/mezzo/01-rua.webp",
     description:
       "Espontânea e urbana. O amarelo da Mezzo liga os rostos, o balcão e as ruas de Aveiro.",
-    alt: "Simulação do feed Rua: doze fotografias com amigas a rir junto à ria, gelado servido ao balcão, café, azulejos e moliceiros em Aveiro.",
+    alt: "Proposta de feed Rua: doze fotografias com amigas a rir junto à ria, gelado servido ao balcão, café, azulejos e moliceiros em Aveiro.",
   },
   {
     number: "03",
@@ -24,6 +24,6 @@ export const feeds = [
     src: "/mezzo/02-luz.webp",
     description:
       "Quente e sensorial. A luz da manhã revela a textura do gelado e a espuma do primeiro café.",
-    alt: "Simulação do feed Luz: doze fotografias em tons quentes, com grandes planos de gelado e café, sombras suaves e mesas junto à janela.",
+    alt: "Proposta de feed Luz: doze fotografias em tons quentes, com grandes planos de gelado e café, sombras suaves e mesas junto à janela.",
   },
 ] as const;

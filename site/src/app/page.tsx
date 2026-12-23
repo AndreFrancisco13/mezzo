@@ -7,9 +7,10 @@ import styles from "./page.module.css";
 
 const services = [
   {
-    title: "Instagram e Google",
-    lead: "Planeamos, fotografamos, filmamos, editamos e publicamos.",
-    detail: "Com Stories, partilhas de clientes autorizadas e Perfil de Empresa no Google atualizado.",
+    title: "Presença digital",
+    lead: "Planeamos, fotografamos, filmamos, editamos e publicamos nas redes sociais.",
+    detail:
+      "Com Stories, partilhas de clientes autorizadas e Perfil de Empresa no Google atualizado. Também gerimos a interação com quem vos segue e procura, no Instagram, no Facebook e no Google.",
   },
   {
     title: "Captação mensal",
@@ -23,6 +24,13 @@ const services = [
   },
 ];
 
+const future = [
+  { title: "Gestão de tráfego", text: "Campanhas pagas nas redes sociais e no Google." },
+  { title: "Merchandising", text: "Peças com a marca Mezzo." },
+  { title: "Website", text: "Criação do site da Mezzo." },
+  { title: "Design", text: "Materiais gráficos para a loja e para o digital." },
+];
+
 export default function Page() {
   return (
     <main>
@@ -34,13 +42,12 @@ export default function Page() {
               <span>agency</span>
             </span>
             <span>×</span>
-            <Image className={styles.logo} src={logo} alt="" width={36} height={36} />
-            <span>Mezzo Goods</span>
+            <Image className={styles.logo} src={logo} alt="Mezzo Goods" width={44} height={44} />
           </p>
           <p className={styles.eyebrow}>Proposta de gestão de redes sociais · Aveiro</p>
           <h1 id="titulo">Três formas de ver a&nbsp;Mezzo.</h1>
           <p className={styles.lead}>
-            Imaginámos três estilos para o vosso Instagram. Qual deles se parece mais convosco?
+            Imaginámos três estilos para as vossas redes sociais. Qual deles se parece mais convosco?
           </p>
         </div>
 
@@ -52,7 +59,7 @@ export default function Page() {
           </p>
           <ul className={styles.terms}>
             <li>
-              <strong>Mínimo de 3 meses</strong> <span>1&nbsp;050&nbsp;€ no total</span>
+              <strong>Mínimo de 3 meses</strong>
             </li>
             <li>
               <strong>3 publicações por semana</strong>{" "}
@@ -88,16 +95,37 @@ export default function Page() {
         </Reveal>
       </section>
 
+      <section className={styles.future} aria-labelledby="futuro">
+        <Reveal className={styles.futureHead}>
+          <h2 id="futuro">No futuro, também podemos ajudar</h2>
+          <p>
+            À medida que a Mezzo cresce, a NARA Agency pode apoiar noutras áreas, sempre mediante
+            proposta separada.
+          </p>
+        </Reveal>
+        <Reveal>
+          <ul className={styles.futureList}>
+            {future.map(({ title, text }) => (
+              <li key={title}>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
+      </section>
+
       <section className={styles.invite} id="convite" aria-labelledby="convite-titulo">
         <div className={styles.inviteInner}>
           <Reveal className={styles.inviteText}>
             <h2 id="convite-titulo">A meio caminho, <span className={styles.nowrap}>encontramo-nos</span> na&nbsp;Mezzo.</h2>
             <p>
-              Na reunião presencial, apresentamos a proposta de planeamento para o primeiro mês e
-              alinhamos as prioridades de lançamento.
+              Na reunião presencial, apresentamos a{" "}
+              <mark>proposta de planeamento para o primeiro mês</mark> e alinhamos as{" "}
+              <mark>prioridades de lançamento</mark>.
             </p>
             <a className={styles.action} href="tel:+351915108717">
-              Ligar 915&nbsp;108&nbsp;717
+              Contactar a NARA Agency
             </a>
           </Reveal>
           <div className={styles.photo}>
@@ -110,9 +138,6 @@ export default function Page() {
             />
           </div>
         </div>
-        <footer className={styles.footer}>
-          Design, gestão de tráfego pago e websites estão disponíveis mediante proposta separada.
-        </footer>
       </section>
     </main>
   );

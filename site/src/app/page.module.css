@@ -1,7 +1,7 @@
 .hero,
 .service,
-.inviteInner,
-.footer {
+.future,
+.inviteInner {
   width: 100%;
   max-width: 1200px;
   margin-inline: auto;
@@ -18,20 +18,20 @@
 .signature {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 12px;
   font-weight: 700;
   line-height: 1.2;
 }
 
 .nara {
   display: grid;
-  gap: 3px;
+  gap: 4px;
 }
 
 .nara svg {
   display: block;
   width: auto;
-  height: 20px;
+  height: 27px;
 }
 
 .nara span {
@@ -41,8 +41,8 @@
 
 .logo {
   display: block;
-  width: 32px;
-  height: 32px;
+  width: 44px;
+  height: 44px;
 }
 
 .eyebrow {
@@ -161,6 +161,43 @@
   line-height: 1.4;
 }
 
+.future {
+  padding-bottom: 56px;
+}
+
+.future h2 {
+  font-size: clamp(2rem, 9vw, 2.75rem);
+}
+
+.futureHead p {
+  margin-top: 10px;
+  max-width: 48ch;
+}
+
+.futureList {
+  margin-top: 18px;
+  border-top: 4px solid var(--ink);
+}
+
+.futureList li {
+  padding: 12px 0;
+}
+
+.futureList li + li {
+  border-top: 1px solid var(--line);
+}
+
+.futureList h3 {
+  font: 700 1.5rem/1 var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.futureList p {
+  margin-top: 4px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
 /* 3. Convite */
 
 .nowrap {
@@ -177,7 +214,7 @@
 }
 
 .inviteInner {
-  padding-block: 48px 12px;
+  padding-block: 48px;
 }
 
 .inviteText h2 {
@@ -185,8 +222,20 @@
 }
 
 .inviteText p {
-  margin-top: 16px;
-  max-width: 46ch;
+  margin-top: 18px;
+  max-width: 44ch;
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+.inviteText mark {
+  background: none;
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--yellow);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+  text-decoration-skip-ink: none;
 }
 
 .action {
@@ -214,14 +263,10 @@
   display: none;
 }
 
-.footer {
-  padding-block: 18px 28px;
-}
-
 @media (min-width: 600px) {
   .columns {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1.35fr 1fr 1fr;
   }
 
   .columns li {
@@ -230,6 +275,16 @@
 
   .columns li:first-child {
     padding-left: 0;
+  }
+
+  .futureList {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 32px;
+  }
+
+  .futureList li:nth-child(2) {
+    border-top: 0;
   }
 
   .columns li + li {
@@ -361,6 +416,29 @@
     margin-top: 0;
   }
 
+  .futureHead {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 40px;
+    align-items: end;
+  }
+
+  .futureHead p {
+    margin: 0;
+  }
+
+  .futureList {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .futureList li {
+    padding: 16px 0 0;
+  }
+
+  .futureList li + li {
+    border-top: 0;
+  }
+
   .inviteInner {
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -386,10 +464,6 @@
     width: 100%;
     height: 100%;
     object-fit: cover;
-  }
-
-  .footer {
-    padding-block: 18px;
   }
 }
 

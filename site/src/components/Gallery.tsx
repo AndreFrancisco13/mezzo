@@ -80,8 +80,7 @@ export function Gallery() {
           </button>
         </div>
         <figcaption className={styles.caption}>
-          Simulações criadas com IA. A produção será adaptada à equipa, ao espaço e aos produtos
-          reais da Mezzo.
+          Inspiração base para a direção visual.
         </figcaption>
       </figure>
 
